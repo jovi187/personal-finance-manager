@@ -1,86 +1,35 @@
 ﻿
 using PersonalFinanceManager;
+Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 Console.WriteLine("=== Personal Finance Manager ===");
 
-string firstName;
+Console.Write("First name: ");
+string firstName = Console.ReadLine()!;
 
-while (true)
-{
-	Console.Write("Vorname: ");
-	firstName = Console.ReadLine();
+Console.Write("Last name: ");
+string lastName = Console.ReadLine()!;
 
-	if (!string.IsNullOrWhiteSpace(firstName))
-	{
-		break;
-	}
+Console.Write("Address: ");
+string address = Console.ReadLine()!;
 
-	Console.WriteLine("Bitte gib einen Vornamen ein!");
-}
+User user1 = new User(firstName, lastName, address);
 
-string lastName;
-
-while (true)
-{
-	Console.Write("Nachname: ");
-	lastName = Console.ReadLine();
-
-	if (!string.IsNullOrWhiteSpace(lastName))
-	{
-		break;
-	}
-
-	Console.WriteLine("Bitte gib einen Nachnamen ein!");
-}
-
-string address;
-
-while (true)
-{
-	Console.Write("Adresse: ");
-	address = Console.ReadLine();
-
-	if (!string.IsNullOrWhiteSpace(address))
-	{
-		break;
-	}
-
-	Console.WriteLine("Bitte gib eine Adresse ein!");
-}
-
-string accountName;
-
-while (true)
-{
-	Console.Write("Wie soll dein Konto heißen? ");
-	accountName = Console.ReadLine();
-
-	if (!string.IsNullOrWhiteSpace(accountName))
-	{
-		break;
-	}
-
-	Console.WriteLine("Bitte gib einen Kontonamen ein!");
-}
-
+Console.Write("Account name: ");
+string accountName = Console.ReadLine()!;
 double balance;
 
 while (true)
 {
-	Console.Write("Wie hoch ist dein Startkontostand? ");
+	Console.Write("Starting balance: ");
 
 	if (double.TryParse(Console.ReadLine(), out balance) && balance >= 0)
 	{
 		break;
 	}
 
-	Console.WriteLine("Ungültiger Betrag! Bitte erneut versuchen.");
+	Console.WriteLine("Please enter a valid positive amount.");
 }
-
-User user1 = new User(firstName, lastName, address);
-
-Console.WriteLine("\nBenutzer erfolgreich erstellt!");
-user1.DisplayUserInfo();
 
 Konto konto1 = new Konto(accountName, balance);
 user1.Accounts.Add(konto1);
@@ -89,63 +38,69 @@ bool running = true;
 
 while (running)
 {
-	Console.WriteLine("\n=== PERSONAL FINANCE MANAGER ===");
-	Console.WriteLine("1. Geld einzahlen");
-	Console.WriteLine("2. Geld abheben");
-	Console.WriteLine("3. Kontostand anzeigen");
-	Console.WriteLine("4. Programm beenden");
+	Console.WriteLine("\n=== Main Menu ===");
+	Console.WriteLine("1. Deposit");
+	Console.WriteLine("2. Withdraw");
+	Console.WriteLine("3. Display balance");
+	Console.WriteLine("4. Transaction history");
+	Console.WriteLine("5. Exit");
 
-	Console.Write("\nDeine Auswahl: ");
-	string choice = Console.ReadLine();
+	Console.Write("Choose an option: ");
+	string choice = Console.ReadLine()!;
 
 	switch (choice)
 	{
 		case "1":
-			Console.Write("Wie viel möchtest du einzahlen? ");
-
 			double depositAmount;
 
-			if (double.TryParse(Console.ReadLine(), out depositAmount) && depositAmount > 0)
+			while (true)
 			{
-				konto1.deposit(depositAmount);
-				Console.WriteLine("Einzahlung erfolgreich!");
-				Console.WriteLine($"Neuer Kontostand: {konto1.Balance:F2} €");
-			}
-			else
-			{
-				Console.WriteLine("Ungültiger Betrag!");
-			}
+				Console.Write("Amount to deposit: ");
 
+				if (double.TryParse(Console.ReadLine(), out depositAmount) && depositAmount > 0)
+				{
+					konto1.deposit(depositAmount);
+					Console.WriteLine($"New balance: {konto1.Balance:F2} €");
+					break;
+				}
+
+				Console.WriteLine("Please enter a valid amount.");
+			}
 			break;
 
 		case "2":
-			Console.Write("Wie viel möchtest du abheben? ");
-
 			double withdrawAmount;
 
-			if (double.TryParse(Console.ReadLine(), out withdrawAmount) && withdrawAmount > 0)
+			while (true)
 			{
-				konto1.withdraw(withdrawAmount);
-				Console.WriteLine($"Neuer Kontostand: {konto1.Balance:F2} €");
-			}
-			else
-			{
-				Console.WriteLine("Ungültiger Betrag!");
-			}
+				Console.Write("Amount to withdraw: ");
 
+				if (double.TryParse(Console.ReadLine(), out withdrawAmount) && withdrawAmount > 0)
+				{
+					konto1.withdraw(withdrawAmount);
+					Console.WriteLine($"New balance: {konto1.Balance:F2} €");
+					break;
+				}
+
+				Console.WriteLine("Please enter a valid amount.");
+			}
 			break;
 
 		case "3":
-			user1.DisplayAccounts();
+			Console.WriteLine($"Current balance: {konto1.Balance:F2} €");
 			break;
 
 		case "4":
+			konto1.DisplayTransactions();
+			break;
+
+		case "5":
 			running = false;
-			Console.WriteLine("Auf Wiedersehen!");
+			Console.WriteLine("Goodbye!");
 			break;
 
 		default:
-			Console.WriteLine("Ungültige Auswahl!");
+			Console.WriteLine("Invalid option. Please try again.");
 			break;
 	}
 }
