@@ -1,5 +1,6 @@
 ﻿
 using PersonalFinanceManager;
+using System.Diagnostics.Metrics;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 Console.WriteLine("=== Personal Finance Manager ===");
@@ -51,14 +52,30 @@ while (true)
 	}
 }
 Console.WriteLine("\n=== Created Accounts ===");
-
+int counter = 1;
 foreach (Konto konto in user1.Accounts)
 {
-	Console.WriteLine($"{konto.AccountName}: {konto.Balance:F2} €");
+	Console.WriteLine($"{counter}. {konto.AccountName}: {konto.Balance:F2} €");
+	counter++;
 }
 
 Console.WriteLine($"Total accounts: {user1.Accounts.Count}");
+Konto selectedAccount = null!;
 
+while (true)
+{
+	Console.Write("Select an account by number: ");
+
+	if (int.TryParse(Console.ReadLine(), out int selectedAccountNumber)
+		&& selectedAccountNumber > 0
+		&& selectedAccountNumber <= user1.Accounts.Count)
+	{
+		selectedAccount = user1.Accounts[selectedAccountNumber - 1];
+		break;
+	}
+
+	Console.WriteLine("Please enter a valid account number.");
+}
 
 
 
@@ -74,7 +91,7 @@ while (running)
 	Console.WriteLine("5. Exit");
 
 	Console.Write("Choose an option: ");
-	string choice = Console.ReadLine()!;
+	string choice = Console.ReadLine();
 
 	switch (choice)
 	{
@@ -87,8 +104,8 @@ while (running)
 
 				if (double.TryParse(Console.ReadLine(), out depositAmount) && depositAmount > 0)
 				{
-					konto1.deposit(depositAmount);
-					Console.WriteLine($"New balance: {konto1.Balance:F2} €");
+					selectedAccount.deposit(depositAmount);
+					Console.WriteLine($"New balance: {selectedAccount.Balance:F2} €");
 					break;
 				}
 
@@ -105,8 +122,8 @@ while (running)
 
 				if (double.TryParse(Console.ReadLine(), out withdrawAmount) && withdrawAmount > 0)
 				{
-					konto1.withdraw(withdrawAmount);
-					Console.WriteLine($"New balance: {konto1.Balance:F2} €");
+					selectedAccount.withdraw(withdrawAmount);
+					Console.WriteLine($"New balance: {selectedAccount.Balance:F2} €");
 					break;
 				}
 
@@ -115,11 +132,11 @@ while (running)
 			break;
 
 		case "3":
-			Console.WriteLine($"Current balance: {konto1.Balance:F2} €");
+			Console.WriteLine($"Current balance: {selectedAccount.Balance:F2} €");
 			break;
 
 		case "4":
-			konto1.DisplayTransactions();
+			selectedAccount.DisplayTransactions();
 			break;
 
 		case "5":
@@ -131,4 +148,7 @@ while (running)
 			Console.WriteLine("Invalid option. Please try again.");
 			break;
 	}
+
+
+	
 }
