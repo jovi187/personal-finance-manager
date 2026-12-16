@@ -1,96 +1,97 @@
-## Personal Finance Manager
+# Personal Finance Manager
 
-**A personal finance management application built with C# and .NET 9.**
+A personal finance management application built with C# and .NET 9.
 
-The Personal Finance Manager is a long-term software development project focused on personal finance management. Starting as a console application, the project will gradually evolve into a comprehensive finance management platform.
+The goal of this project is to develop a structured finance management application while continuously improving my programming skills.
 
-![C#](https://img.shields.io/badge/C%23-.NET%209-512BD4?logo=dotnet&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Console%20Application-blue)
+![C#](https://img.shields.io/badge/Language-C%23-239120)
+![.NET](https://img.shields.io/badge/Framework-.NET%209-512BD4)
+![Version](https://img.shields.io/badge/Version-0.2.2-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
-![Version](https://img.shields.io/badge/Version-0.2.1-green)
 
----
+## Overview
 
-## Features
+The Personal Finance Manager is a console-based application that allows users to manage multiple bank accounts and track their transactions.
 
-| Feature | Description |
-|---|---|
-| User Profiles | Create a personal user profile |
-| Multiple Accounts | Create and store multiple bank accounts |
-| Deposits | Deposit money into an account |
-| Withdrawals | Withdraw money with balance validation |
-| Balance Tracking | Automatically update and display account balances |
-| Transaction History | Record initial balances, deposits and successful withdrawals |
-| Input Validation | Validate user input and prevent invalid operations |
-| Account Overview | Display all created accounts and their balances |
+The project is being developed step by step, starting with a basic C# console application and gradually expanding towards a more complete financial management system.
 
-**Current limitation:** Multiple accounts can be created and displayed. Selecting and switching between accounts is still in development.
+## Current Features
+
+- User profile creation
+- Creation of multiple bank accounts
+- Account overview with balances
+- Selection of an account
+- Deposits and withdrawals
+- Balance tracking
+- Transaction history
+- Input validation
 
 ## Current Version
 
-**v0.2.1 – Multiple Account Creation**
+**v0.2.2 – Account Selection**
 
-The application currently supports user profile creation, multiple bank accounts, transaction tracking, deposits, withdrawals and an overview of all created accounts.
+The application currently supports creating multiple accounts, displaying them in an overview and selecting one account to use in the main menu.
 
-Development is focused on implementing account selection and complete multi-account management.
+Further account management features will be added in upcoming versions.
 
 ## Technologies
 
-- **Programming Language:** C#
-- **Framework:** .NET 9
-- **Development Environment:** Visual Studio 2022
-- **Version Control:** Git and GitHub
+- C#
+- .NET 9
+- Visual Studio 2022
+- Git and GitHub
 
 ## Project Structure
 
-```text
-PersonalFinanceManager/
-│
-├── Program.cs
-├── User.cs
-├── Transaction.cs
-│
-└── README.md
-```
-
 | File | Description |
 |---|---|
-| `Program.cs` | Main application logic and console menu |
-| `User.cs` | User profile and account-related classes |
-| `Transaction.cs` | Transaction data and properties |
+| `Program.cs` | Main application logic and user interaction |
+| `User.cs` | User and account classes |
+| `Transaction.cs` | Transaction structure and data |
 
-## Development Roadmap
+## Roadmap
 
-| Version | Planned Development |
+| Version | Planned Features |
 |---|---|
-| **v0.3** | Complete account management and account selection |
-| **v1.0** | Complete C# console application with SQL database integration |
-| **v2.0** | Web application |
-| **v3.0** | Advanced finance features: budgets, categories, statistics and dashboards |
-| **v4.0** | Python and AI integration |
+| v0.2.3 | Further improvements to account management |
+| v1.0 | C# console application with SQL database integration |
+| v2.0 | Transformation into a web application |
+| v3.0 | Advanced finance features: categories, statistics, charts, budgets and dashboard |
+| v4.0 | Python and AI integration for automated categorization and financial analysis |
 
 ## Getting Started
 
 ### Requirements
 
 - .NET 9 SDK
-- Visual Studio 2022 or another compatible C# IDE
+- Visual Studio 2022 or another compatible IDE
 
 ### Installation
 
-1. Clone the repository:
+Clone the repository:
 
-   ```bash
-   git clone https://github.com/jovi187/personal-finance-manager.git
-   ```
+```bash
+git clone https://github.com/jovi187/personal-finance-manager.git
+```
 
-2. Open the solution in Visual Studio.
-3. Build and run the application.
+Open the project in Visual Studio and run the application.
+
+## Project Goals
+
+This project serves as a long-term learning and development project.
+
+The main goals are to:
+
+- Improve C# programming skills
+- Learn database integration and SQL
+- Gain experience with software architecture
+- Develop a complete financial management application
+- Gradually expand the application with more advanced features
 
 ## Author
 
-Student developer interested in software development, business and technology.
+Student developer working on improving programming skills through practical software development.
 
 ---
 
-*This project is actively developed as a long-term software development project.*
+**Project status:** Actively developed.
