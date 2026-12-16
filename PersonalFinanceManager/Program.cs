@@ -14,25 +14,53 @@ Console.Write("Address: ");
 string address = Console.ReadLine()!;
 
 User user1 = new User(firstName, lastName, address);
-
-Console.Write("Account name: ");
-string accountName = Console.ReadLine()!;
-double balance;
+Konto konto1 = null!;
 
 while (true)
 {
-	Console.Write("Starting balance: ");
+	Console.Write("Account name: ");
+	string accountName = Console.ReadLine();
 
-	if (double.TryParse(Console.ReadLine(), out balance) && balance >= 0)
+	double balance;
+
+	while (true)
+	{
+		Console.Write("Starting balance: ");
+
+		if (double.TryParse(Console.ReadLine(), out balance) && balance >= 0)
+		{
+			break;
+		}
+
+		Console.WriteLine("Please enter a valid positive amount.");
+	}
+
+	konto1 = new Konto(accountName, balance);
+	user1.Accounts.Add(konto1);
+
+	Console.Write("Create another account? (Yes/No): ");
+	string choice1 = Console.ReadLine()!;
+
+	if (choice1 == "No")
 	{
 		break;
 	}
+	else if (choice1 != "Yes")
+	{
+		Console.WriteLine("Please enter Yes or No.");
+	}
+}
+Console.WriteLine("\n=== Created Accounts ===");
 
-	Console.WriteLine("Please enter a valid positive amount.");
+foreach (Konto konto in user1.Accounts)
+{
+	Console.WriteLine($"{konto.AccountName}: {konto.Balance:F2} €");
 }
 
-Konto konto1 = new Konto(accountName, balance);
-user1.Accounts.Add(konto1);
+Console.WriteLine($"Total accounts: {user1.Accounts.Count}");
+
+
+
 
 bool running = true;
 
