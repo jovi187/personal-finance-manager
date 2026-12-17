@@ -1,6 +1,6 @@
 ﻿
 using PersonalFinanceManager;
-using System.Diagnostics.Metrics;
+
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 Console.WriteLine("=== Personal Finance Manager ===");
@@ -88,7 +88,8 @@ while (running)
 	Console.WriteLine("2. Withdraw");
 	Console.WriteLine("3. Display balance");
 	Console.WriteLine("4. Transaction history");
-	Console.WriteLine("5. Exit");
+	Console.WriteLine("5. Switch account");
+	Console.WriteLine("6. Exit");
 
 	Console.Write("Choose an option: ");
 	string choice = Console.ReadLine();
@@ -138,8 +139,29 @@ while (running)
 		case "4":
 			selectedAccount.DisplayTransactions();
 			break;
-
 		case "5":
+			int counter2 = 1;
+			Console.WriteLine("\n=== Switch Account ===");
+			foreach (Konto konto in user1.Accounts)
+			{
+				Console.WriteLine($"{counter2}. {konto.AccountName}: {konto.Balance:F2} €");
+				counter2++;
+
+			}
+			while (true )
+			{ Console.Write("Select an account by number : ");
+				if (int.TryParse(Console.ReadLine(), out int selectedAccountNumber)
+					&& selectedAccountNumber > 0
+					&& selectedAccountNumber <= user1.Accounts.Count)
+				{
+					selectedAccount = user1.Accounts[selectedAccountNumber - 1];
+					Console.WriteLine($"Switched to account: {selectedAccount.AccountName}");
+					break;
+				}
+				Console.WriteLine("Please enter a valid account number.");
+			}
+			break;
+		case "6":
 			running = false;
 			Console.WriteLine("Goodbye!");
 			break;
