@@ -6,7 +6,7 @@ The goal of this project is to develop a structured finance management applicati
 
 ![C#](https://img.shields.io/badge/Language-C%23-239120)
 ![.NET](https://img.shields.io/badge/Framework-.NET%209-512BD4)
-![Version](https://img.shields.io/badge/Version-0.2.2-blue)
+![Version](https://img.shields.io/badge/Version-0.2.4-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 ## Overview
@@ -21,6 +21,8 @@ The project is being developed step by step, starting with a basic C# console ap
 - Creation of multiple bank accounts
 - Account overview with balances
 - Selection of an account
+- Switching between accounts during runtime
+- Creating new accounts during runtime
 - Deposits and withdrawals
 - Balance tracking
 - Transaction history
@@ -28,9 +30,9 @@ The project is being developed step by step, starting with a basic C# console ap
 
 ## Current Version
 
-**v0.2.2 – Account Selection**
+**v0.2.4 – Runtime Account Creation**
 
-The application currently supports creating multiple accounts, displaying them in an overview and selecting one account to use in the main menu.
+The application currently supports creating multiple accounts, displaying them in an overview, selecting an account, switching between accounts and creating additional accounts while the application is running.
 
 Further account management features will be added in upcoming versions.
 
@@ -53,7 +55,9 @@ Further account management features will be added in upcoming versions.
 
 | Version | Planned Features |
 |---|---|
-| v0.2.3 | Further improvements to account management |
+| v0.2.5 | Rename existing accounts |
+| v0.2.6 | Delete accounts |
+| v0.3.0 | Code improvements and restructuring |
 | v1.0 | C# console application with SQL database integration |
 | v2.0 | Transformation into a web application |
 | v3.0 | Advanced finance features: categories, statistics, charts, budgets and dashboard |
