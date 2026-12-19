@@ -6,7 +6,7 @@ The goal of this project is to develop a structured finance management applicati
 
 ![C#](https://img.shields.io/badge/Language-C%23-239120)
 ![.NET](https://img.shields.io/badge/Framework-.NET%209-512BD4)
-![Version](https://img.shields.io/badge/Version-0.2.5-blue)
+![Version](https://img.shields.io/badge/Version-0.3.0-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 ## Overview
@@ -23,19 +23,26 @@ The project is being developed step by step, starting with a basic C# console ap
 - Selection of an account
 - Switching between accounts during runtime
 - Creating new accounts during runtime
-- Renaming the currently selected account
+- Renaming existing accounts
+- Deleting accounts during runtime
+- Protection against deleting the last remaining account
 - Deposits and withdrawals
 - Balance tracking
 - Transaction history
 - Input validation
+- Improved code structure and class organization
+- Better encapsulation through controlled property access
+- Improved separation of account logic and user interaction
 
 ## Current Version
 
-**v0.2.5 – Account Renaming**
+**v0.3.0 – Code Improvements and Restructuring**
 
-The application currently supports creating and managing multiple accounts, displaying them in an overview, selecting and switching between accounts, creating additional accounts during runtime and renaming the currently selected account.
+This version focuses on improving the internal code structure and overall application design.
 
-Further account management features will be added in upcoming versions.
+Classes and methods have been organized more clearly, property access has been restricted where appropriate, and validation logic has been improved.
+
+The application continues to support multiple bank accounts, deposits, withdrawals, account management and transaction tracking.
 
 ## Technologies
 
@@ -48,16 +55,16 @@ Further account management features will be added in upcoming versions.
 
 | File | Description |
 |---|---|
-| `Program.cs` | Main application logic and user interaction |
-| `User.cs` | User and account classes |
+| `Program.cs` | Main application flow, menu and user interaction |
+| `User.cs` | User information and account collection |
+| `Konto.cs` | Account logic, balance management and transaction handling |
 | `Transaction.cs` | Transaction structure and data |
 
 ## Roadmap
 
 | Version | Planned Features |
 |---|---|
-| v0.2.6 | Delete accounts |
-| v0.3.0 | Code improvements and restructuring |
+| v0.3.0 | <s>Code improvements and restructuring</s> |
 | v1.0 | C# console application with SQL database integration |
 | v2.0 | Transformation into a web application |
 | v3.0 | Advanced finance features: categories, statistics, charts, budgets and dashboard |
