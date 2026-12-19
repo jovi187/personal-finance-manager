@@ -1,6 +1,7 @@
 ﻿
 using PersonalFinanceManager;
 
+
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 Console.WriteLine("=== Personal Finance Manager ===");
@@ -39,16 +40,25 @@ while (true)
 	konto1 = new Konto(accountName, balance);
 	user1.Accounts.Add(konto1);
 
-	Console.Write("Create another account? (Yes/No): ");
-	string choice1 = Console.ReadLine()!;
+	string choice1;
 
-	if (choice1 == "No")
+	while (true)
+	{
+		Console.Write("Create another account? (Y/N): ");
+		choice1 = Console.ReadLine()!;
+		choice1 = choice1.Trim(); // Remove leading and trailing whitespace
+		choice1 = choice1.ToUpper(); // Convert to uppercase for easier comparison
+		if (choice1 == "Y" || choice1 == "N")
+		{
+			break;
+		}
+
+		Console.WriteLine("Please enter Y or N.");
+	}
+
+	if (choice1 == "N" )
 	{
 		break;
-	}
-	else if (choice1 != "Yes")
-	{
-		Console.WriteLine("Please enter Yes or No.");
 	}
 }
 Console.WriteLine("\n=== Created Accounts ===");
@@ -89,7 +99,8 @@ while (running)
 	Console.WriteLine("3. Display balance");
 	Console.WriteLine("4. Transaction history");
 	Console.WriteLine("5. Switch account");
-	Console.WriteLine("6. Exit");
+	Console.WriteLine("6. Create new account");
+	Console.WriteLine("7. Exit");
 
 	Console.Write("Choose an option: ");
 	string choice = Console.ReadLine();
@@ -160,8 +171,31 @@ while (running)
 				}
 				Console.WriteLine("Please enter a valid account number.");
 			}
+			
 			break;
+
 		case "6":
+			
+			Console.Write("Account name: ");
+			string accountName = Console.ReadLine();
+			double balance;
+			while (true)
+			{
+				Console.Write("Starting balance: ");
+
+				if (double.TryParse(Console.ReadLine(), out balance) && balance >= 0)
+				{
+					break;
+				}
+
+				Console.WriteLine("Please enter a valid positive amount.");
+			}
+			Konto kontonew = new Konto(accountName, balance);
+			user1.Accounts.Add(kontonew);
+			Console.WriteLine($"Account '{kontonew.AccountName}' successfully created!");
+			break;
+
+		case "7":
 			running = false;
 			Console.WriteLine("Goodbye!");
 			break;
