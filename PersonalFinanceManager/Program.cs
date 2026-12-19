@@ -100,8 +100,9 @@ while (running)
 	Console.WriteLine("4. Transaction history");
 	Console.WriteLine("5. Switch account");
 	Console.WriteLine("6. Create new account");
-	Console.WriteLine("7. Exit");
-	Console.WriteLine("8. Exit");
+	Console.WriteLine("7. Change account name");
+	Console.WriteLine("8.Delete account");
+	Console.WriteLine("9. Exit");
 
 	Console.Write("Choose an option: ");
 	string choice = Console.ReadLine();
@@ -213,8 +214,32 @@ while (running)
 			}
 	
 			break;
-
 		case "8":
+			if (user1.Accounts.Count == 1)
+			{
+				Console.WriteLine("You cannot delete the only account.");
+				break;
+			}
+			Console.WriteLine($"Are you sure you want to delete the account '{selectedAccount.AccountName}'? (Y/N)");
+			string confirmation = Console.ReadLine()!;
+			confirmation = confirmation.Trim().ToUpper();
+			if (confirmation == "Y")
+			{
+				user1.Accounts.Remove(selectedAccount);
+				selectedAccount = user1.Accounts[0]; // Switch to the first account after deletion
+				Console.WriteLine("Account deleted successfully.");
+			}
+			else if (confirmation == "N")
+			{
+				Console.WriteLine("Account deletion canceled.");
+
+			}
+			else
+			{
+				Console.WriteLine("Invalid input. Account deletion canceled.");
+			}
+				break;
+		case "9":
 			running = false;
 			Console.WriteLine("Goodbye!");
 			break;
