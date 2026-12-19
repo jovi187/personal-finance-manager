@@ -1,12 +1,14 @@
-﻿using System;
-
-public class Transaction
+﻿namespace PersonalFinanceManager
 {
+	internal class Transaction
+	{
+		public string Type { get; private set; }
+		public double Amount { get; private set; }
 
-	public string Type { get; set; }
-	public double Amount { get; set; }
-	public Transaction( string type, double amount)
-	{Type = type;
-		Amount = amount;
+		public Transaction(string type, double amount)
+		{
+			Type = type;
+			Amount = amount;
+		}
 	}
 }

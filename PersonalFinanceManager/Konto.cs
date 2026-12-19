@@ -1,53 +1,81 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace PersonalFinanceManager
 {
 	internal class Konto
 	{
 
-			public string AccountName { get; set; }
-			public double Balance { get; set; }
+		public string AccountName { get; private set; }
+		public double Balance { get; private set; }
 
-			public List<Transaction> Transactions { get; set; }
-			public Konto(string accountName, double balance)
-			{
-				Transactions = new List<Transaction>();
-				Transactions.Add(new Transaction("Initial Balance", balance));
-				AccountName = accountName;
-				Balance = balance;
-
+		public List<Transaction> Transactions { get; private set; }
+		public Konto(string accountName, double balance)
+		{ if (balance < 0)
+			{ Console.WriteLine("Initial balance cannot be negative. Setting balance to 0.");
+				balance = 0;
 			}
-			public void deposit(double amount)
-			{
-				Balance += amount;
-				Transactions.Add(new Transaction("Deposit", amount));
+			Transactions = new List<Transaction>();
+			Transactions.Add(new Transaction("Initial Balance", balance));
+			AccountName = accountName;
+			Balance = balance;
 
-			}
-			public void withdraw(double amount)
-			{
-				if (Balance >= amount)
-				{
-					Balance -= amount;
-					Transactions.Add(new Transaction("Withdrawal", amount));
-				}
-				else
-				{
-					Console.WriteLine("Insufficient funds for withdrawal.");
-				}
-
-			}
-			public void DisplayTransactions()
-			{
-				Console.WriteLine($"Transactions for {AccountName}:");
-				foreach (Transaction transaction in Transactions)
-				{
-					Console.WriteLine($"Type: {transaction.Type}, Amount: {transaction.Amount:F2} €");
-				}
-
-			}
 		}
+		public void Deposit(double amount)
+		{ if (amount <= 0)
+			{
+				Console.WriteLine("Deposit amount must be greater than zero.");
+				return;
+			}
+
+			Balance += amount;
+			Transactions.Add(new Transaction("Deposit", amount));
+
+
+		}
+		public void Withdraw(double amount)
+		{
+			if (amount <= 0)
+			{
+				Console.WriteLine("Withdrawal amount must be greater than zero.");
+				return;
+			}
+			if (Balance < amount)
+			{
+				Console.WriteLine("Insufficient funds for withdrawal.");
+				return;
+			}
+
+			Balance -= amount;
+			Transactions.Add(new Transaction("Withdrawal", amount));
+
+
+
+
+
+
+
+		}
+		public void DisplayTransactions()
+		{
+			Console.WriteLine($"Transactions for {AccountName}:");
+			foreach (Transaction transaction in Transactions)
+			{
+				Console.WriteLine($"Type: {transaction.Type}, Amount: {transaction.Amount:F2} €");
+			}
+
+		}
+		
+	public void RenameAccount(string newAccountName)
+		{ 
+			if (string.IsNullOrWhiteSpace(newAccountName))
+			{
+				Console.WriteLine("Account name cannot be empty.");
+				return;
+			}
+			AccountName = newAccountName;
+			Console.WriteLine($"Account renamed to: {AccountName}");
+		}
+	}
 }
