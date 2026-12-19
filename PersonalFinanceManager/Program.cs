@@ -101,6 +101,7 @@ while (running)
 	Console.WriteLine("5. Switch account");
 	Console.WriteLine("6. Create new account");
 	Console.WriteLine("7. Exit");
+	Console.WriteLine("8. Exit");
 
 	Console.Write("Choose an option: ");
 	string choice = Console.ReadLine();
@@ -159,7 +160,7 @@ while (running)
 				counter2++;
 
 			}
-			while (true )
+			while (true)
 			{ Console.Write("Select an account by number : ");
 				if (int.TryParse(Console.ReadLine(), out int selectedAccountNumber)
 					&& selectedAccountNumber > 0
@@ -171,11 +172,11 @@ while (running)
 				}
 				Console.WriteLine("Please enter a valid account number.");
 			}
-			
+
 			break;
 
 		case "6":
-			
+
 			Console.Write("Account name: ");
 			string accountName = Console.ReadLine();
 			double balance;
@@ -194,8 +195,26 @@ while (running)
 			user1.Accounts.Add(kontonew);
 			Console.WriteLine($"Account '{kontonew.AccountName}' successfully created!");
 			break;
-
 		case "7":
+			while (true)
+			{
+				Console.Write("What`s the new account name?");
+				string newname = Console.ReadLine();
+				if (!string.IsNullOrWhiteSpace(newname))
+				{
+					selectedAccount.AccountName = newname;
+					Console.WriteLine($"Account name changed to: {selectedAccount.AccountName}");
+					break;
+				}
+				else
+				{
+					Console.WriteLine("Please enter a valid account name.");
+				}
+			}
+	
+			break;
+
+		case "8":
 			running = false;
 			Console.WriteLine("Goodbye!");
 			break;
