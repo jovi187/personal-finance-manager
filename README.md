@@ -6,14 +6,14 @@ The goal of this project is to develop a structured finance management applicati
 
 ![C#](https://img.shields.io/badge/Language-C%23-239120)
 ![.NET](https://img.shields.io/badge/Framework-.NET%209-512BD4)
-![Version](https://img.shields.io/badge/Version-0.3.0-blue)
+![Version](https://img.shields.io/badge/Version-0.4-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 ## Overview
 
 The Personal Finance Manager is a console-based application that allows users to manage multiple bank accounts and track their transactions.
 
-The project is being developed step by step, starting with a basic C# console application and gradually expanding towards a more complete financial management system.
+The project is being developed step by step, starting with a basic C# console application and gradually expanding towards a complete financial management system.
 
 ## Current Features
 
@@ -36,18 +36,29 @@ The project is being developed step by step, starting with a basic C# console ap
 
 ## Current Version
 
-**v0.3.0 – Code Improvements and Restructuring**
+**v0.4 – SQL Fundamentals**
 
-This version focuses on improving the internal code structure and overall application design.
+This version focuses on learning the fundamentals of SQL as preparation for future database integration.
 
-Classes and methods have been organized more clearly, property access has been restricted where appropriate, and validation logic has been improved.
+Topics covered include:
 
-The application continues to support multiple bank accounts, deposits, withdrawals, account management and transaction tracking.
+- SQL data types and table structures
+- Primary keys and foreign keys
+- SELECT, INSERT, UPDATE and DELETE
+- Filtering with WHERE, AND and OR
+- Sorting with ORDER BY
+- JOIN and LEFT JOIN
+- Aggregate functions such as SUM(), COUNT() and AVG()
+- GROUP BY and HAVING
+- SQLite fundamentals
+
+The C# application itself remains unchanged in this version. The knowledge gained will be applied in the upcoming SQLite integration stages.
 
 ## Technologies
 
 - C#
 - .NET 9
+- SQL fundamentals
 - Visual Studio 2022
 - Git and GitHub
 
@@ -59,16 +70,23 @@ The application continues to support multiple bank accounts, deposits, withdrawa
 | `User.cs` | User information and account collection |
 | `Konto.cs` | Account logic, balance management and transaction handling |
 | `Transaction.cs` | Transaction structure and data |
+| `SQL-Basics.md` | SQL fundamentals learned during version 0.4 |
 
 ## Roadmap
 
 | Version | Planned Features |
 |---|---|
-| v0.3.0 | <s>Code improvements and restructuring</s> |
-| v1.0 | C# console application with SQL database integration |
+| v0.1–v0.3 | <s>Initial application, account management and code improvements</s> |
+| v0.4 | <s>SQL fundamentals</s> |
+| v0.5 | SQLite setup and database creation |
+| v0.6 | Connect C# application with SQLite |
+| v0.7 | Store and retrieve transactions |
+| v0.8 | Extended database operations and relationships |
+| v0.9 | Error handling, testing and improvements |
+| v1.0 | Complete C# console application with SQL database integration |
 | v2.0 | Transformation into a web application |
 | v3.0 | Advanced finance features: categories, statistics, charts, budgets and dashboard |
-| v4.0 | Python and AI integration for automated categorization and financial analysis |
+| v4.0 | Python and AI integration for automated categorization and financial analysis, including migration to a server-based SQL database for multi-user access |
 
 ## Getting Started
 
@@ -94,10 +112,11 @@ This project serves as a long-term learning and development project.
 The main goals are to:
 
 - Improve C# programming skills
-- Learn database integration and SQL
+- Learn SQL and database integration
 - Gain experience with software architecture
 - Develop a complete financial management application
 - Gradually expand the application with more advanced features
+- Understand and implement AI integration using Python
 
 ## Author
 
