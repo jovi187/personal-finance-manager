@@ -6,7 +6,7 @@ The goal of this project is to develop a structured finance management applicati
 
 ![C#](https://img.shields.io/badge/Language-C%23-239120)
 ![.NET](https://img.shields.io/badge/Framework-.NET%209-512BD4)
-![Version](https://img.shields.io/badge/Version-0.4-blue)
+![Version](https://img.shields.io/badge/Version-0.5-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 ## Overview
@@ -36,41 +36,43 @@ The project is being developed step by step, starting with a basic C# console ap
 
 ## Current Version
 
-**v0.4 – SQL Fundamentals**
+**v0.5 – SQLite Setup and Database Creation**
 
-This version focuses on learning the fundamentals of SQL as preparation for future database integration.
+This version focuses on setting up a SQLite database and preparing its structure for future integration with the C# application.
 
-Topics covered include:
+Completed tasks include:
 
-- SQL data types and table structures
-- Primary keys and foreign keys
-- SELECT, INSERT, UPDATE and DELETE
-- Filtering with WHERE, AND and OR
-- Sorting with ORDER BY
-- JOIN and LEFT JOIN
-- Aggregate functions such as SUM(), COUNT() and AVG()
-- GROUP BY and HAVING
-- SQLite fundamentals
+- Created a SQLite database using DB Browser for SQLite
+- Created the `Users`, `Accounts` and `Transactions` tables
+- Defined primary keys and foreign key relationships
+- Added sample users, accounts and transactions
+- Added the `UserID` relationship between users and accounts
+- Added an optional `Address` column to the `Users` table
+- Tested SQL queries, including JOIN operations
+- Verified the relationships between all three tables
 
-The C# application itself remains unchanged in this version. The knowledge gained will be applied in the upcoming SQLite integration stages.
+The C# application has not yet been connected to the database. This is planned for v0.6.
 
 ## Technologies
 
 - C#
 - .NET 9
-- SQL fundamentals
+- SQL
+- SQLite
 - Visual Studio 2022
+- DB Browser for SQLite
 - Git and GitHub
 
 ## Project Structure
 
-| File | Description |
+| File / Folder | Description |
 |---|---|
 | `Program.cs` | Main application flow, menu and user interaction |
 | `User.cs` | User information and account collection |
 | `Konto.cs` | Account logic, balance management and transaction handling |
 | `Transaction.cs` | Transaction structure and data |
 | `SQL-Basics.md` | SQL fundamentals learned during version 0.4 |
+| `Data/finance.db` | SQLite database containing users, accounts and transactions |
 
 ## Roadmap
 
@@ -78,7 +80,7 @@ The C# application itself remains unchanged in this version. The knowledge gaine
 |---|---|
 | v0.1–v0.3 | <s>Initial application, account management and code improvements</s> |
 | v0.4 | <s>SQL fundamentals</s> |
-| v0.5 | SQLite setup and database creation |
+| v0.5 | <s>SQLite setup and database creation</s> |
 | v0.6 | Connect C# application with SQLite |
 | v0.7 | Store and retrieve transactions |
 | v0.8 | Extended database operations and relationships |
