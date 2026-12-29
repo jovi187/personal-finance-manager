@@ -6,9 +6,11 @@ namespace PersonalFinanceManager
 {
 	internal class User
 	{
+		public int UserID { get; set; }
+		public string Email { get; set; }
 		public string FirstName { get; set; }
 		public string LastName { get; set; }
-		public string Address { get; set; }
+		public string? Address { get; set; }
 
 		public List<Konto> Accounts { get; private set; }
 
@@ -17,12 +19,14 @@ namespace PersonalFinanceManager
 
 
 
-		public User(string firstName, string lastName, string address)
+		public User(int userID, string email, string firstName, string lastName, string ?address)
 		{
 			FirstName = firstName;
 			LastName = lastName;
 			Address = address;
 			Accounts = new List<Konto>();
+			UserID = userID;
+			Email = email;
 
 		}
 

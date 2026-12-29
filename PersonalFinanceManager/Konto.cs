@@ -9,9 +9,11 @@ namespace PersonalFinanceManager
 
 		public string AccountName { get; private set; }
 		public double Balance { get; private set; }
+		public int AccountID { get; set; }
+		public int UserID { get; set; }
 
 		public List<Transaction> Transactions { get; private set; }
-		public Konto(string accountName, double balance)
+		public Konto(int userID, string accountName, double balance)
 		{ if (balance < 0)
 			{ Console.WriteLine("Initial balance cannot be negative. Setting balance to 0.");
 				balance = 0;
@@ -20,6 +22,8 @@ namespace PersonalFinanceManager
 			Transactions.Add(new Transaction("Initial Balance", balance));
 			AccountName = accountName;
 			Balance = balance;
+		
+			UserID = userID;
 
 		}
 		public void Deposit(double amount)
@@ -34,27 +38,22 @@ namespace PersonalFinanceManager
 
 
 		}
-		public void Withdraw(double amount)
+		public bool Withdraw(double amount)
 		{
 			if (amount <= 0)
 			{
 				Console.WriteLine("Withdrawal amount must be greater than zero.");
-				return;
+				return false;
 			}
 			if (Balance < amount)
 			{
 				Console.WriteLine("Insufficient funds for withdrawal.");
-				return;
+				return false ;
 			}
 
 			Balance -= amount;
 			Transactions.Add(new Transaction("Withdrawal", amount));
-
-
-
-
-
-
+			return true;
 
 		}
 		public void DisplayTransactions()
