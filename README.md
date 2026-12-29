@@ -6,7 +6,7 @@ The goal of this project is to develop a structured finance management applicati
 
 ![C#](https://img.shields.io/badge/Language-C%23-239120)
 ![.NET](https://img.shields.io/badge/Framework-.NET%209-512BD4)
-![Version](https://img.shields.io/badge/Version-0.5-blue)
+![Version](https://img.shields.io/badge/Version-0.8-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 ## Overview
@@ -17,18 +17,18 @@ The project is being developed step by step, starting with a basic C# console ap
 
 ## Current Features
 
-- User profile creation
-- Creation of multiple bank accounts
+- User login and registration stored in SQLite
+- Creation of multiple bank accounts linked to the user
+- Loading saved accounts and transactions on startup
 - Account overview with balances
 - Selection of an account
 - Switching between accounts during runtime
-- Creating new accounts during runtime
-- Renaming existing accounts
-- Deleting accounts during runtime
+- Creating new accounts during runtime (persisted in SQLite)
+- Renaming existing accounts (persisted in SQLite)
+- Deleting accounts during runtime including associated transactions
 - Protection against deleting the last remaining account
-- Deposits and withdrawals
-- Balance tracking
-- Transaction history
+- Deposits and withdrawals with insufficient funds check
+- Persistent balance tracking and transaction history in SQLite
 - Input validation
 - Improved code structure and class organization
 - Better encapsulation through controlled property access
@@ -36,29 +36,27 @@ The project is being developed step by step, starting with a basic C# console ap
 
 ## Current Version
 
-**v0.5 – SQLite Setup and Database Creation**
+**v0.8 – Extended Database Operations and Relationships**
 
-This version focuses on setting up a SQLite database and preparing its structure for future integration with the C# application.
+This version connects the C# console application to the SQLite database and implements persistent storage (CRUD) for users, accounts and transactions (combining v0.6, v0.7 and v0.8).
 
 Completed tasks include:
 
-- Created a SQLite database using DB Browser for SQLite
-- Created the `Users`, `Accounts` and `Transactions` tables
-- Defined primary keys and foreign key relationships
-- Added sample users, accounts and transactions
-- Added the `UserID` relationship between users and accounts
-- Added an optional `Address` column to the `Users` table
-- Tested SQL queries, including JOIN operations
-- Verified the relationships between all three tables
-
-The C# application has not yet been connected to the database. This is planned for v0.6.
+- Connected the C# application to `finance.db` using `Microsoft.Data.Sqlite`
+- Implemented user login and registration using the `Users` table
+- Loaded and saved bank accounts in the `Accounts` table with `UserID` relationships
+- Stored deposits and successful withdrawals in the `Transactions` table linked via `AccountID`
+- Updated `Konto.Withdraw()` to return a `bool` so failed withdrawals are not written to the database
+- Loaded saved transaction history for each account on startup
+- Implemented SQL `UPDATE` queries for account balances and renaming accounts
+- Implemented SQL `DELETE` queries to remove accounts and their associated transactions
 
 ## Technologies
 
 - C#
 - .NET 9
 - SQL
-- SQLite
+- SQLite (`Microsoft.Data.Sqlite`)
 - Visual Studio 2022
 - DB Browser for SQLite
 - Git and GitHub
@@ -67,7 +65,7 @@ The C# application has not yet been connected to the database. This is planned f
 
 | File / Folder | Description |
 |---|---|
-| `Program.cs` | Main application flow, menu and user interaction |
+| `Program.cs` | Main application flow, menu, user interaction and SQLite database access |
 | `User.cs` | User information and account collection |
 | `Konto.cs` | Account logic, balance management and transaction handling |
 | `Transaction.cs` | Transaction structure and data |
@@ -81,9 +79,9 @@ The C# application has not yet been connected to the database. This is planned f
 | v0.1–v0.3 | <s>Initial application, account management and code improvements</s> |
 | v0.4 | <s>SQL fundamentals</s> |
 | v0.5 | <s>SQLite setup and database creation</s> |
-| v0.6 | Connect C# application with SQLite |
-| v0.7 | Store and retrieve transactions |
-| v0.8 | Extended database operations and relationships |
+| v0.6 | <s>Connect C# application with SQLite</s> |
+| v0.7 | <s>Store and retrieve transactions</s> |
+| v0.8 | <s>Extended database operations and relationships</s> |
 | v0.9 | Error handling, testing and improvements |
 | v1.0 | Complete C# console application with SQL database integration |
 | v2.0 | Transformation into a web application |
@@ -102,28 +100,27 @@ The C# application has not yet been connected to the database. This is planned f
 Clone the repository:
 
 ```bash
-git clone https://github.com/jovi187/personal-finance-manager.git
-```
-
+git clone [https://github.com/jovi187/personal-finance-manager.git](https://github.com/jovi187/personal-finance-manager.git)
 Open the project in Visual Studio and run the application.
 
-## Project Goals
-
+Project Goals
 This project serves as a long-term learning and development project.
 
 The main goals are to:
 
-- Improve C# programming skills
-- Learn SQL and database integration
-- Gain experience with software architecture
-- Develop a complete financial management application
-- Gradually expand the application with more advanced features
-- Understand and implement AI integration using Python
+Improve C# programming skills
 
-## Author
+Learn SQL and database integration
 
+Gain experience with software architecture
+
+Develop a complete financial management application
+
+Gradually expand the application with more advanced features
+
+Understand and implement AI integration using Python
+
+Author
 Student developer working on improving programming skills through practical software development.
 
----
-
-**Project status:** Actively developed.
+Project status: Actively developed.
