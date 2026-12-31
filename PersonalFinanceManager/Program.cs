@@ -103,8 +103,6 @@ while (accountReader.Read())
 }
 
 accountReader.Close();
-accountReader.Close();
-
 
 foreach (Konto konto in user1.Accounts)
 {
@@ -127,17 +125,11 @@ foreach (Konto konto in user1.Accounts)
 	txReader.Close();
 }
 
-
 // Create accounts at startup
 if (user1.Accounts.Count == 0)
 {
 	Console.WriteLine("You don't have any accounts yet.");
-}
-// Create accounts at startup
-if (user1.Accounts.Count == 0)
-{
-	Console.WriteLine("You don't have any accounts yet.");
-	
+	CreateAccount(user1, connection);
 }
 
 // Display created accounts
@@ -297,15 +289,27 @@ static void CreateAccount(User user, SqliteConnection connection)
 	command.ExecuteNonQuery();
 	SqliteCommand idCommand = connection.CreateCommand();
 	idCommand.CommandText = "SELECT last_insert_rowid();";
-
 	long newAccountID = (long)idCommand.ExecuteScalar()!;
 
 	kontonew.AccountID = (int)newAccountID;
+
+	// Startguthaben ebenfalls in Transactions speichern
+	string txSql = @"
+        INSERT INTO Transactions (AccountID, Type, Amount)
+        VALUES ($accountID, $type, $amount);";
+
+	SqliteCommand txCommand = connection.CreateCommand();
+	txCommand.CommandText = txSql;
+	txCommand.Parameters.AddWithValue("$accountID", kontonew.AccountID);
+	txCommand.Parameters.AddWithValue("$type", "Initial Balance");
+	txCommand.Parameters.AddWithValue("$amount", balance);
+	txCommand.ExecuteNonQuery();
 
 	user.Accounts.Add(kontonew);
 
 	Console.WriteLine($"Account '{kontonew.AccountName}' successfully created!");
 }
+
 
 
 
