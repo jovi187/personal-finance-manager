@@ -5,7 +5,16 @@ using System;
 using System.Data;
 string connectionString = @"Data Source=C:\Users\jonas\source\repos\personal-finance-manager\finance.db";
 SqliteConnection connection = new SqliteConnection(connectionString);
-connection.Open();
+try
+{
+	connection.Open();
+}
+catch (Exception ex)
+{
+	Console.WriteLine("Database connection failed!");
+	Console.WriteLine(ex.Message);
+	Environment.Exit(1);
+}
 Console.WriteLine(connection.DataSource);
 
 
